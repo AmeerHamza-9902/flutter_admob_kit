@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Layout variants for [AdShimmerPlaceholder].
 enum AdShimmerVariant {
@@ -75,17 +75,23 @@ class _AdShimmerPlaceholderState extends State<AdShimmerPlaceholder>
     super.dispose();
   }
 
+  /// Uses the device brightness so the placeholder works without Material.
+  /// Pass [AdShimmerPlaceholder.baseColor] and `highlightColor` to match an
+  /// app theme that differs from the device setting.
+  bool _isDark(BuildContext context) =>
+      (MediaQuery.maybePlatformBrightnessOf(context) ?? Brightness.light) ==
+      Brightness.dark;
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final isDark = _isDark(context);
 
     final base =
         widget.baseColor ??
-        (isDark ? Colors.grey.shade800 : Colors.grey.shade300);
+        (isDark ? const Color(0xFF424242) : const Color(0xFFE0E0E0));
     final highlight =
         widget.highlightColor ??
-        (isDark ? Colors.grey.shade700 : Colors.grey.shade100);
+        (isDark ? const Color(0xFF616161) : const Color(0xFFF5F5F5));
 
     return AnimatedBuilder(
       animation: _controller,
@@ -136,9 +142,15 @@ class _AdShimmerPlaceholderState extends State<AdShimmerPlaceholder>
       height: widget.height ?? 140,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
+        color: _isDark(context)
+            ? const Color(0xFF141218)
+            : const Color(0xFFFEF7FF),
         borderRadius: widget.borderRadius ?? BorderRadius.circular(8),
-        border: Border.all(color: Theme.of(context).dividerColor),
+        border: Border.all(
+          color: _isDark(context)
+              ? const Color(0x1FFFFFFF)
+              : const Color(0x1F000000),
+        ),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {

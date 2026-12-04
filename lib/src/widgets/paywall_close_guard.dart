@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../ad_state.dart';
 import '../app_open/app_open_manager.dart';

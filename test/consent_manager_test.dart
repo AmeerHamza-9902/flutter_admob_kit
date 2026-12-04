@@ -330,14 +330,19 @@ void main() {
     };
     await tester.tap(find.text('Privacy settings'));
     await tester.pump();
-    expect(tester.widget<TextButton>(find.byType(TextButton)).onPressed, null);
+    GestureDetector privacyTap() => tester.widget<GestureDetector>(
+      find.descendant(
+        of: find.byType(PrivacyConsentButton),
+        matching: find.byType(GestureDetector),
+      ),
+    );
+    expect(privacyTap().onTap, null);
     form.complete();
     await tester.pump();
     expect(completed, 1);
-    expect(
-      tester.widget<TextButton>(find.byType(TextButton)).onPressed,
-      isNotNull,
-    );
+    // The consent listener rebuilds the button on the next frame.
+    await tester.pump();
+    expect(privacyTap().onTap, isNotNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

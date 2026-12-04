@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../consent_manager.dart';
 
@@ -36,9 +36,28 @@ class _PrivacyConsentButtonState extends State<PrivacyConsentButton> {
       listenable: consent,
       builder: (context, _) {
         if (!consent.isPrivacyOptionsRequired) return const SizedBox.shrink();
-        return TextButton(
-          onPressed: consent.isBusy ? null : _show,
-          child: widget.child,
+        final enabled = !consent.isBusy;
+        // Widgets-only button so the package does not depend on Material.
+        return Semantics(
+          button: true,
+          enabled: enabled,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: enabled ? _show : null,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+              child: Opacity(
+                opacity: enabled ? 1.0 : 0.38,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  child: Center(widthFactor: 1, child: widget.child),
+                ),
+              ),
+            ),
+          ),
         );
       },
     );

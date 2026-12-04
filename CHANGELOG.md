@@ -13,6 +13,14 @@
 - Report native template registration failures as local `skipped` events before
   an ad request is made, so host apps can diagnose a missing platform factory.
 - Update native widget keep-alive state when its setting changes at runtime.
+- Drop the library's dependency on `package:flutter/material.dart`, which is
+  deprecated from Flutter 3.47. Library widgets now import only
+  `package:flutter/widgets.dart`; default colors are unchanged.
+  `PrivacyConsentButton` renders as a plain tappable label (48dp minimum touch
+  target) instead of a Material `TextButton`; wrap it in your own button
+  styling if needed. `AdShimmerPlaceholder` follows the device brightness
+  instead of the Material theme; pass `baseColor` and `highlightColor` to match
+  a custom app theme.
 
 ## 4.0.1
 

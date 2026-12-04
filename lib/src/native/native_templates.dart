@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+
+const Color _kWhite = Color(0xFFFFFFFF);
+const Color _kBlack = Color(0xFF000000);
 
 /// Pre-built template sizes for Native Ads.
 enum NativeTemplate {
@@ -32,21 +35,21 @@ enum NativeTemplate {
 /// - Corner radius
 class NativeAdStyle {
   const NativeAdStyle({
-    this.backgroundColor = Colors.white,
+    this.backgroundColor = _kWhite,
     this.cornerRadius = 10.0,
     this.callToActionColor,
-    this.callToActionTextColor = Colors.white,
+    this.callToActionTextColor = _kWhite,
     this.primaryTextColor,
     this.secondaryTextColor,
   });
 
   /// Dark defaults for the fullscreen media-overlay design.
   const NativeAdStyle.fullScreen({
-    this.backgroundColor = Colors.black,
+    this.backgroundColor = _kBlack,
     this.cornerRadius = 10.0,
-    this.callToActionColor = Colors.white,
-    this.callToActionTextColor = Colors.black,
-    this.primaryTextColor = Colors.white,
+    this.callToActionColor = _kWhite,
+    this.callToActionTextColor = _kBlack,
+    this.primaryTextColor = _kWhite,
     this.secondaryTextColor = const Color(0xE0FFFFFF),
   });
 
@@ -65,7 +68,7 @@ class NativeAdStyle {
   /// Background color of the Call To Action button.
   final Color? callToActionColor;
 
-  /// Text color inside the Call To Action button. Defaults to [Colors.white].
+  /// Text color inside the Call To Action button. Defaults to white.
   final Color callToActionTextColor;
 
   /// Text color for the headline/title (e.g. `#0E1A14`).
@@ -81,10 +84,10 @@ class NativeAdStyle {
         template == NativeTemplate.mediumNative;
     return NativeTemplateStyle(
       templateType: isSmall ? TemplateType.small : TemplateType.medium,
-      mainBackgroundColor: backgroundColor ?? Colors.white,
+      mainBackgroundColor: backgroundColor ?? _kWhite,
       cornerRadius: effectiveCornerRadius,
       callToActionTextStyle:
-          callToActionColor != null || callToActionTextColor != Colors.white
+          callToActionColor != null || callToActionTextColor != _kWhite
           ? NativeTemplateTextStyle(
               backgroundColor: callToActionColor,
               textColor: callToActionTextColor,
@@ -111,7 +114,7 @@ class NativeAdStyle {
 
   /// Styling passed to the bundled Android medium layout.
   Map<String, Object> toNativeOptions() => {
-    'backgroundColor': (backgroundColor ?? Colors.white).toARGB32(),
+    'backgroundColor': (backgroundColor ?? _kWhite).toARGB32(),
     'cornerRadius': effectiveCornerRadius,
     'callToActionColor': (callToActionColor ?? const Color(0xFF2563EB))
         .toARGB32(),
