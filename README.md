@@ -14,20 +14,17 @@ A lightweight Flutter wrapper around Google Mobile Ads for Android and iOS. Conf
 
 Use Flutter **3.38.1+**, Dart **3.10+**, and `google_mobile_ads >=9.0.0 <10.0.0`. Version 4.0.0 introduced breaking changes from 3.x; review the migration notes below.
 
-For the published 4.0.1 release:
-
 ```yaml
 dependencies:
-  flutter_admob_kit: ^4.0.1
+  flutter_admob_kit: ^5.0.0
 ```
 
 Run `flutter pub get` after adding the dependency.
 
-The GitHub `main` branch is an unreleased `5.0.0-dev.1` preview. Its
-`AdMobKit.initialize()` always manages preload internally; the 4.x
-`autoPreload` option has been removed. The test-only
-`initializeForTesting()` entry point is not for production apps. This preview
-has **not** been published to pub.dev.
+Version 5.0.0 removes the 4.x `autoPreload` option: `AdMobKit.initialize()`
+always manages preload internally. The test-only `initializeForTesting()`
+entry point is not for production apps. Library widgets no longer depend on
+`package:flutter/material.dart`.
 
 This repository contains a Dart package and an Android/iOS example host using official Google test app IDs. Configure your own consuming application as follows. In your application's `android/app/src/main/AndroidManifest.xml`, add your **app ID** inside `<application>`:
 
